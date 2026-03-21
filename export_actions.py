@@ -356,9 +356,10 @@ class ExportAllActionsOperator(Operator):
         self._total       = len(self._actions)
         self._index       = 0
         self._exported    = 0
-        self._export_path = abs_path
-        self._old_start   = context.scene.frame_start
-        self._old_end     = context.scene.frame_end
+        self._export_path  = abs_path
+        self._old_action   = obj.animation_data.action
+        self._old_start    = context.scene.frame_start
+        self._old_end      = context.scene.frame_end
 
         p.is_running  = True
         p.current     = 0
@@ -400,11 +401,9 @@ class ExportAllActionsOperator(Operator):
         start = int(action.frame_range[0])
         end   = int(action.frame_range[1])
 
-        track = obj.animation_data.nla_tracks.new()
-        track.name = f"TEMP_{action.name}"
-        strip = track.strips.new(action.name, start, action)
-        strip.action_frame_start = start
-        strip.action_frame_end   = end
+        # Set as the active action so the FBX exporter picks up only this one
+        old_action = obj.animation_data.action
+        obj.animation_data.action = action
 
         context.scene.frame_start = start
         context.scene.frame_end   = end
@@ -434,12 +433,14 @@ class ExportAllActionsOperator(Operator):
                 armature_nodetype=p.armature_nodetype,
                 primary_bone_axis=p.primary_bone_axis,
                 secondary_bone_axis=p.secondary_bone_axis,
+                bake_anim_use_all_actions=False,
+                bake_anim_use_nla_strips=False,
             )
             self._exported += 1
         except Exception as e:
             self.report({'WARNING'}, f"Export failed: {action.name}: {e}")
 
-        obj.animation_data.nla_tracks.remove(track)
+        obj.animation_data.action = old_action
         return {'RUNNING_MODAL'}
 
     # -------------------------------------------------------------------------
@@ -460,6 +461,9 @@ class ExportAllActionsOperator(Operator):
 
     def _cleanup(self, context):
         context.window_manager.event_timer_remove(self._timer)
+        obj = context.object
+        if obj and obj.animation_data:
+            obj.animation_data.action = self._old_action
         context.scene.frame_start = self._old_start
         context.scene.frame_end   = self._old_end
         p = context.scene.fbx_export
