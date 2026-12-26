@@ -18,7 +18,10 @@ It's especially useful for game developers and animators working with engines li
 ## ✨ Features
 
 - **Batch Export Animations**  
-  Automatically exports each action as a separate `.fbx` file.
+  Exports each action as a separate `.fbx` file with one animation in it, named after the action.
+
+- **Pick What to Export**  
+  Tick the actions you want in the list. A progress bar shows how far it is, and you can cancel.
 
 - **Customizable Export Settings**  
   Adjust transform, geometry, and armature options to fit your project's needs.
@@ -58,9 +61,10 @@ It's especially useful for game developers and animators working with engines li
 1. Select your armature in the 3D view.
 2. Set the export path in the add-on panel.
 3. Configure your export settings.
-4. Click **Export All Actions** to generate individual `.fbx` files for each protected action.
+4. Check the list under **Actions to Export**. Actions with **Fake User** on are ticked from the start.
+5. Click the export button to get one `.fbx` file for each ticked action.
 
-> 💡 Make sure your actions have **Fake User** enabled so they get saved with the file.
+> 💡 Keep **Fake User** on for the actions you want to keep, so Blender saves them with the file.
 
 ---
 
