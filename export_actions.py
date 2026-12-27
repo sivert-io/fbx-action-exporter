@@ -1,7 +1,7 @@
 bl_info = {
     "name": "FBX Action Exporter (Full Settings)",
     "author": "You",
-    "version": (2, 3),
+    "version": (1, 1, 1),
     "blender": (4, 0, 0),
     "location": "View3D > Sidebar > Armature Tools",
     "description": "Bulk FBX exporter for actions with progress bar and per-action selection",
