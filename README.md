@@ -48,7 +48,7 @@ It's especially useful for game developers and animators working with engines li
 ### 🧩 From GitHub Releases
 
 1. Go to the [Releases page](https://github.com/sivert-io/fbx-action-exporter/releases).
-2. Download the latest `fbx_action_exporter.py` file.
+2. Download the latest `export_actions.py` file.
 3. In Blender, open `Edit > Preferences > Add-ons > Install...`.
 4. Select the downloaded `.py` file and install it.
 5. Enable the add-on from the list.
